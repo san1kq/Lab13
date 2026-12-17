@@ -1,0 +1,41 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <locale.h>
+
+#define MAX 100
+
+int main() {
+    setlocale(LC_CTYPE, "Rus");
+
+    int arr[MAX];
+    int n, count = 0;
+    long long sum = 0;
+
+    printf("Введите количество элементов массива (1-%d): ", MAX);
+    scanf("%d", &n);
+
+  
+    printf("Введите %d целых чисел:\n", n);
+    for (int i = 0; i < n; i++) {
+        printf("arr[%d] = ", i);
+        scanf("%d", &arr[i]);
+    }
+
+    for (int i = 0; i < n; i++) {
+        if (arr[i] != 0) {
+            sum += arr[i];
+            count++;
+        }
+    }
+
+    if (count > 0) {
+        double avg = (double)sum / count;
+        printf("\nКоличество ненулевых элементов: %d\n", count);
+        printf("Сумма ненулевых элементов: %lld\n", sum);
+        printf("Среднее арифметическое (без нулей): %.2f\n", avg);
+    } else {
+        printf("\nВ массиве нет ненулевых элементов.\n");
+    }
+
+    return 0;
+}
